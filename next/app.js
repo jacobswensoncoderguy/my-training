@@ -1,4 +1,4 @@
-const VERS="23a6a0ad47";
+const VERS="29073fe830";
 // ==== the website's own sign-in and saving (used only by "node build.js site"; the Claude page uses src/start.js) ====
 // This phone's copy always comes first and works with no signal. The whole plan also goes to one row of the "plans" table, which only this login can read or write.
 // Photos and other pictures stay on this phone: they are never sent.
@@ -4244,7 +4244,7 @@ Object.assign(U,{atq:a=>{if(a=="fadd")return U.fadd("t");const [u,v]=a.split("|"
 Object.assign(ASK,{atg:w=>{atGrab();const {u,v}=SH;return w=="1"&&atLate()||/rept|eat|cu|late/.test(u)?null:ASK[u]?.(v??"1")}});
 // checking something saved for later asks the same
 {const e0=U.eat;U.eat=(v,b)=>{if(!val(v)&&ltr(v)&&isT(view)){SH={k:"atq",u:"eat",v};draw();return}return e0(v,b)}}
-{const f=document.createElement("style");f.textContent=`.atb{width:100%;text-align:center;font-size:26px;font-weight:700;min-height:60px;margin:2px 0 4px}.atg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.atg .pl{min-height:44px}`;document.head.append(f)}
+{const f=document.createElement("style");f.textContent=`.atb{width:100%;max-width:none;text-align:center;font-size:26px;font-weight:700;min-height:60px;margin:2px 0 4px}.atg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.atg .pl{min-height:44px}`;document.head.append(f)}
 // the website's own part, in a block of its own so its names can't clash
 {// ==== the website's setup: training days by day or by number, places, foods you like, and one screen that shows every answer ====
 const DAY7=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],DAY3=DAY7.map(d=>d.slice(0,3)),cap1=t=>capW(String(t)),andA=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" And "+l[l.length-1];
