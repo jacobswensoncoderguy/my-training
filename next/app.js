@@ -1,4 +1,4 @@
-const VERS="8ba94c1b9b";
+const VERS="951cb84f5f";
 // ==== the website's own sign-in and saving (used only by "node build.js site"; the Claude page uses src/start.js) ====
 // This phone's copy always comes first and works with no signal. The whole plan also goes to one row of the "plans" table, which only this login can read or write.
 // Photos and other pictures stay on this phone: they are never sent.
@@ -2560,7 +2560,7 @@ let AQ=null,aqOk=0;
 const delQ=(id,f)=>{const s=aqS(id);return s&&f in(s.it||{})&&[`Delete ${esc(sn(f))}?`,Object.keys(s.it).length<2?"It's the only food left, so the whole meal goes too. You can put the meal back on the Food page.":`It comes off ${aqM(id)}${evr?", and off the same meal on other days":""}.`,"Delete","Keep",{u:"rmf",v:id+"|"+f}]},aqS=id=>steps(view).find(s=>s.id==id),aqM=(id,s=aqS(id))=>s?s.it&&isMeal(s)?`the ${clock(s.at)} meal`:esc(mN(s)):"this",aqK=v=>v.slice(v.indexOf("|")+1), // plain grains, potatoes and fruit have next to no sodium; a lot of it means salt went in, or the numbers are for something else
  hiNa=(n,m)=>{const w=/\b(rice|oats|oatmeal|potato(?:es)?|pasta|noodles|quinoa|couscous|banana|apple|berries|strawberries|blueberries)\b/i.exec(n||"");if(!w||/fried|season|salted|mix|soup|sauce|chip|fries|instant|flavou?r|yellow|spanish|mexican|cheese|butter|cake|cracker|salad|canned|bread|bar\b|cereal| with | and /i.test(n))return null;const na=+m[3]||0,kc=(+m[0]||0)*4+(+m[1]||0)*4+(+m[2]||0)*9;if(!(na>100&&kc>20&&na/kc>.5))return null;const q=aqR();return[`${rn(na)} mg of sodium is a lot for plain ${w[1].toLowerCase()}`,`Cooked without salt it has close to none. Go back to fix the number, or add it if it was salted.${q?" It takes the place of the meal you picked.":""}`,"Add it anyway","Go back",null,"mint"]},
 aqR=()=>{const t=R.to&&R.to!="new"?R.to:dr.pl||"",s=/^r:/.test(t)&&aqS(t.slice(2));if(!s)return null;const e=Object.keys(s.it||{}).filter(k=>food(k)&&!food(k).sup&&ckd(s,k)).length;return swIn()&&!e?null:[`Replace ${isMeal(s)?esc(mN(s))+", "+clock(s.at):aqM(s.id)}?`,e?`You checked ${val(s.id)?"it":"part of it"} off. Its food comes off this day's totals, and what you're adding takes its place.`:"What you're adding takes its place.","Replace it"]},
-aqL=()=>{const [w,c,z]=curC();return{z,s:(val(lkey(view,z[0]))||{}).s||[]}},aqP=()=>pq==PQ.length-1&&pl()&&["Replace your workout plan?","Changes you made to its workouts go away. Sets you logged stay.","Replace it"],
+aqL=()=>{const [w,c,z]=curC();return{z,s:(z&&val(lkey(view,z[0]))||{}).s||[]}},aqP=()=>pq==PQ.length-1&&pl()&&["Replace your workout plan?","Changes you made to its workouts go away. Sets you logged stay.","Replace it"],
 aqW=k=>S[k]?.v?[`Delete ${S[k].v} oz of water?`,"It comes off this day's total.","Delete it"]:null,
 ASK={
  undoall:()=>hist.length&&["Undo the last change?","The last change was: "+esc(hist[hist.length-1].n)+".","Undo it"],
@@ -4238,8 +4238,8 @@ const atS=()=>/rept|eat|cu|late/.test(SH.u)?null:repS(),
  atM=()=>{const v=SH.at||hhmm(atD()),m=mins(v);return m<180?m+1440:m},
  // a time that hasn't come yet is saved for then, not logged as eaten
  atLate=()=>isT(view)&&atM()>Math.floor(nowM())+1,
- atGrab=()=>{const e=$("att"),l=atLate();if(e?.value)SH.at=e.value;return l!=atLate()};
-SHT.atq=()=>`<h2>What time did you eat?</h2><div class="atr"><input type="time" class="tb" id="att" data-ch="att" value="${hhmm(atM())}" aria-label="Time you ate">${isT(view)?B("att","","Now","pl","",`aria-pressed="${atM()==Math.floor(nowM())}"`):""}</div>${B("atg","",atLate()?"Save it for "+clock(atM()):"Save","go mint")}`;
+ atGrab=()=>{const e=$("att");if(e?.value)SH.at=e.value;return SH.l!=atLate()};
+SHT.atq=()=>`<h2>What time did you eat?</h2><div class="atr"><input type="time" class="tb" id="att" data-ch="att" value="${hhmm(atM())}" aria-label="Time you ate">${isT(view)?B("att","","Now","pl","",`aria-pressed="${atM()==Math.floor(nowM())}"`):""}</div>${B("atg","",(SH.l=atLate())?"Save it for "+clock(atM()):"Save","go mint")}`;
 Object.assign(C,{att:t=>{if(!t.value||!SH)return;SH.at=t.value;draw()}});
 Object.assign(U,{atq:a=>{if(a=="fadd")return U.fadd("t");const [u,v]=a.split("|");SH={k:"atq",u,...(v?{v}:{})};draw()},atr:v=>{SH={k:"atq",u:"rept",v};draw()},att:()=>{SH.at=hhmm(Math.floor(nowM()));draw()},
  // the button says which of the two it will do, so if the time changed under it, it shows the new words first
@@ -4247,7 +4247,7 @@ Object.assign(U,{atq:a=>{if(a=="fadd")return U.fadd("t");const [u,v]=a.split("|"
   try{if(u=="eat"){add();if(l){last="time";commit()}else doneMeal(v)}
    else if(u=="cu"||u=="late"){lateId="";put(v,!l);put("t:"+v,keepT(view,m));last="time you ate";commit();toast(`${mN(aqS(v))}, ${l?"set for":"eaten at"} ${clock(m)}`)}
    else U[u](u=="rept"?v.slice(0,-1)+(l?0:1):l?"0":"1")}finally{AT=null}}});
-Object.assign(ASK,{atg:()=>{atGrab();const {u}=SH;return /rept|eat|cu|late/.test(u)?null:ASK[u]?.(atLate()?"0":"1")}});
+Object.assign(ASK,{atg:()=>{const c=atGrab(),{u}=SH;return c||/rept|eat|cu|late/.test(u)?null:ASK[u]?.(atLate()?"0":"1")}});
 // checking something saved for later asks the same
 {const e0=U.eat;U.eat=(v,b)=>{if(!val(v)&&ltr(v)&&isT(view)){SH={k:"atq",u:"eat",v};draw();return}return e0(v,b)}}
 {const f=document.createElement("style");f.textContent=`.atr{display:flex;gap:8px;margin:2px 0 8px}.atr .tb{flex:1;width:auto;max-width:none;min-height:60px;margin:0;font-size:26px;font-weight:700}.atr .pl{min-height:60px;min-width:96px;border-radius:30px}
