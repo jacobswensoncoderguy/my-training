@@ -257,3 +257,6 @@ body.rstop{padding-top:calc(env(safe-area-inset-top) + 54px)}#rest{top:calc(env(
 @media(max-height:660px){.mvs{flex:1.75 1 0!important}.xl .mvs{flex:2.1 1 0!important}.mvs .tx h2{font-size:1.3em}.mst{min-height:40px;margin-top:0;padding:0}}
 .ach{margin:12px 2px 4px}.acx[hidden],.ach[hidden]{display:none}.acsl .mc{min-height:56px}
 .spw{display:block;color:var(--mut);font-size:.88em}
+
+.dcr b{-webkit-line-clamp:3;font-size:1.18em}.pls .ln.vio span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.pls .ln.vio{line-height:1.15}
+.act h2{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;line-height:1.08}
