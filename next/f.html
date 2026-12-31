@@ -2,6 +2,6 @@
 // several phone screens side by side: ?h=664&w=393&c=taps for screen 1~taps for screen 2, taps split by ; as button:value, or =text to run
 const q=new URLSearchParams(location.search),W=+q.get("w")||393,H=+q.get("h")||664,C=(q.get("c")||"").split("~");
 const wait=n=>new Promise(r=>setTimeout(r,n));
-(async()=>{for(const c of C){const f=document.createElement("iframe");f.src="ai.html";f.style.cssText=`width:${W}px;height:${H}px;border:0;flex:none`;document.body.append(f);await new Promise(r=>f.onload=r);await wait(900);
+(async()=>{for(const c of C){const f=document.createElement("iframe");f.src="ai.html?"+Date.now();f.style.cssText=`width:${W}px;height:${H}px;border:0;flex:none`;document.body.append(f);await new Promise(r=>f.onload=r);await wait(900);
  for(const x of c.split(";").filter(Boolean)){const d=f.contentDocument;try{if(x[0]=="=")f.contentWindow.T_(x.slice(1));else{const [u,v]=x.split(":"),b=[...d.querySelectorAll("[data-u]")].find(e=>e.dataset.u==u&&(v==null||e.dataset.v==v));if(!b)throw Error("no "+x);b.click();const a=d.querySelector("#ask [data-u=aqy]");if(a&&!q.get("ask"))a.click()}}catch(e){document.title+=" "+e.message}await wait(250)}}document.title+=" ready"})()
 </script>
