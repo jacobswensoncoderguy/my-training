@@ -345,7 +345,7 @@ let skip=false;
 const U={
 back:()=>{if(R.p=="q"&&!Q.one)return;if(R.p=="des"&&PD.s){PD.s=0;draw();return}backP()},nav:p=>root(p),go:v=>{const [p,x]=v.split("|");goP(p,x)},pk:v=>{pk+=+v;draw()},sheet:v=>{if(R.p=="lift")readDF(R.v);const i=v.indexOf("|");SH=i<0?{k:v}:{k:v.slice(0,i),v:v.slice(i+1)};draw()},shx:()=>{SH=null;draw()},
 undo:()=>{const h=HI.pop();if(!h)return;const c=S.clock,bk=S.bk,w=day().st;S=cleanS(JSON.parse(h.b));S.clock=c||(h.ck?S.clock:null);S.bk=bk;if(w&&day().st){day().st.warm=w.warm;if(w.wd)day().st.wd=1}S.nb=1;S.at=Date.now();S.del=S.del.filter(id=>!S.logs.some(x=>x.id==id));save();SH=null;if(!S.prog[R.v]&&R.p=="wks")backP();if(R.p=="badge")backP();for(const k in DF)delete DF[k];draw();toast("Undone")},
-hi:()=>{if(NET&&!L&&!skip){goP("login","new");return}qStart(0)},nolg:()=>{skip=true;root("hi")},instx:()=>{R={p:"hi"};draw()},
+hi:()=>{if(NET&&!L&&!skip){goP("login","new");return}qStart(0)},nolg:()=>{skip=true;root("hi");qStart(0)},instx:()=>{R={p:"hi"};draw()},
 // food and water
 eat:k=>{const on=day().eat?.[k];change((on?"un-checked ":"ate ")+MEALS.find(m=>m.k==k).n.toLowerCase(),()=>{const d=dayW();d.eat={...d.eat};if(on)delete d.eat[k];else d.eat[k]=1})},ate:k=>{const on=day().eat?.[k];U.eat(k);if(!on)backP()},
 idea:k=>change("meal idea",()=>{const d=dayW();if(d.own)delete d.own[k];d.idea={...d.idea,[k]:(d.idea?.[k]||0)+1}}),pickf:k=>{PK={m:k,g:"p",l:mealOf(MEALS.find(m=>m.k==k))};goP("pickf")},gf:g=>{PK.g=g;pk=0;draw()},pkf:k=>{if(!PK.l.includes(k)&&PK.l.length>3){toast("Four foods is the most. Tap one off first.");return}PK.l=tg(PK.l,k);draw()},pksv:()=>{const {m,l}=PK;R=ST.pop();change("own meal",()=>{const d=dayW();d.own={...d.own,[m]:l}})},
