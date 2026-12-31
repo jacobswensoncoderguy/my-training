@@ -1,4 +1,4 @@
-const VERS="29073fe830";
+const VERS="0969716ffe";
 // ==== the website's own sign-in and saving (used only by "node build.js site"; the Claude page uses src/start.js) ====
 // This phone's copy always comes first and works with no signal. The whole plan also goes to one row of the "plans" table, which only this login can read or write.
 // Photos and other pictures stay on this phone: they are never sent.
@@ -246,7 +246,7 @@ const least=d=>openM(d).filter(s=>!some(s.id)).sort((a,b)=>prot(a.it)-prot(b.it)
 const wEnd=d=>P.waterBy?.[d]??CAP()+60,shakeOz=d=>Math.round(steps(d).reduce((n,s)=>n+Object.entries(ate(s)).reduce((m,[k,q])=>m+(food(k)?.oz||0)*q,0),0)),drunk=d=>water(d).reduce((n,k)=>n+S[k].v,shakeOz(d)),waterNow=d=>{const g=waterGoal(d);if(!g||DAYS[d]!=today())return g;return Math.min(g,Math.max(8,drunk(d)+Math.floor(24*Math.max(0,wEnd(d)-nowM())/60/8)*8))};
 // a hard workout should end about 4 hours before bed
 const LIFTBY=()=>CAP()+180-315;
-const fixBox=d=>{const l=openM(d);if(DAYS[d]<today())return"";const q=lateId&&steps(d).find(s=>s.id==lateId);if(q&&val(q.id))return`<div class="fix ask"><span>${esc(q.n)} was set for ${clock(q.at)}. Ate it then?</span>${B("atq","late|"+q.id,"Pick a time")}</div>`;if(!l.length)return"";
+const fixBox=d=>{const l=openM(d);if(DAYS[d]<today())return"";const q=lateId&&steps(d).find(s=>s.id==lateId);if(q&&val(q.id))return`<div class="fix ask"><span>${esc(q.n)} was set for ${clock(q.at)}. Ate it then?</span>${B("atq","late|"+q.id,"Other time")}</div>`;if(!l.length)return"";
  const t=tooLate(d),b=tooBig(d),c=tight(d),z=l[l.length-1],box=(m,k)=>`<div class="fix"><span>${m}</span>${k||""}</div>`;
  const z0=least(d);if(capped(d)&&(t||c)&&l.length>room(d))return box("There isn't time for every meal before bed. Skipping one is fine.",z0?B("skip",z0.id,`Skip ${clock(z0.at)}`):"");
  if(t&&l.length==1&&z.at<=nextAt(d).at+5&&!b.length)return box("It's close to bedtime, so keep this one light, like a shake.");
@@ -1678,7 +1678,7 @@ const nxSun=()=>{const t=today(),w=dow(t),s=!w?t:w==6&&nowM()>=1020&&!dayList().
 // one line above the day, only when something needs you
 const line=(t,b="",c="")=>`<div class="al ${c}"><span>${t}</span>${b}</div>`,alH=t=>{const n=t.replace(/<button.*/,"").replace(/<.*?>/g,"").length;return !t?0:t.includes("al wr")?76+Math.ceil(n/(val("xl")?38:46))*(val("xl")?23:19):54};
 function alertL(d,t,food){if(ban)return line(ban,(KP?B("keepp","","Keep as planned"):"")+B("ban","",I("x"),"ic","Close"),KP?"wr":"");if(DAYS[d]<today())return"";
- const q=lateId&&steps(d).find(s=>s.id==lateId);if(q&&val(q.id)&&Date.now()-S[q.id].t<12e5)return line(`${esc(mN(q))} was set for ${clock(q.at)}. Ate it then?`,B("lno","","Yes")+B("atq","late|"+q.id,"Pick a time"));
+ const q=lateId&&steps(d).find(s=>s.id==lateId);if(q&&val(q.id)&&Date.now()-S[q.id].t<12e5)return line(`${esc(mN(q))} was set for ${clock(q.at)}. Ate it then?`,B("lno","","Yes")+B("atq","late|"+q.id,"Other time"));
  if(t.hr>32)return line(`${t.hr} oz in the last hour. Stop for now.`);
  const ns=!food&&isT(d)?nxSun():"";if(ns&&!val("nx:"+today()))return line(ns==today()?"It's Sunday. Plan this week's meals and workouts?":"Next week isn't planned yet.",B("go","nw","Plan it")+B("nxno","",I("x"),"ic","Not now"));
  const n=t.ms.meals.length;if(n)return line(n>1?`${n} things aren't logged yet.`:`${esc(mN(t.ms.meals[0]))} isn't logged yet.`,B("go","late","Catch up"));
@@ -1702,18 +1702,19 @@ const wave=p=>`<svg class="wv" viewBox="0 0 400 160" preserveAspectRatio="none" 
 const camBtn=()=>cam("plate",I("fcam"),"ic bx","Take a picture of your food");
 function pHome(){const d=view,t=DT(d),al=alertL(d,t);return PG(isT(d)?"Today":dName(DAYS[d]),(al&&HH()<600?"":X.line?.()||"")+al+bands(d,t),"",{main:1,right:(X.fbBtn?.()||"")+(HB(PLAN?.a)?"":B("go","prog",I("line"),"ic bx","Progress photos and trends"))+camBtn(),cls:"home"})}
 // ---- the glass ----
-const cups=()=>val("cups")||CUPS;
+// the quick amounts of water: six, with any the person set themselves kept in
+const CUP6=[8,12,16,20,24,32],cups=()=>{const a=val("cups")||[];if(a.length>5)return a;const o=[...new Set(a)];for(const n of CUP6)if(o.length<6&&!o.includes(n))o.push(n);return o.sort((p,q)=>p-q)};
 function glass(p,mid=""){const x=sexF(),lv=5+p*.86,sd=(12.56-lv*.1117).toFixed(1),sf=`style="left:${sd}%;right:${sd}%;bottom:${lv}%"`,g=d=>`<svg viewBox="0 0 200 400" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#39b8ff">${d}</g></svg>`;return `<div class="gl"><div class="gi">${g('<g stroke-opacity=".55"><path d="M4 22A96 12 0 0 1 196 22" stroke-width="2"/><path d="M24 380A76 9 0 0 1 176 380" stroke-width="1.500"/></g>')}<div class="lc"><div class="lq" style="height:${lv}%"></div></div><i class="sf" ${sf}></i><div class="bw"><img src="g-${x}.webp" alt=""></div><div class="lw" style="clip-path:inset(${100-lv}% 0 0 0)"><img src="g-${x}2.webp" alt=""></div><i class="sf sn" ${sf}></i>${g('<path d="M4 22L24 380Q26 394 40 394H160Q174 394 176 380L196 22" stroke-width="2.500"/><path d="M4 22A96 12 0 0 0 196 22" stroke-width="2.500"/><path d="M24 380A76 9 0 0 0 176 380" stroke-width="1.500" stroke-opacity=".7"/><path d="M184 60L170 330" stroke="#bfeaff" stroke-opacity=".45" stroke-width="3"/>')}</div>${mid}</div>`}
 const barV=(n,i,p,c)=>`<div class="bv ${c}">${I(i)}<span>${n}</span><div><i style="height:${p??0}%"></i></div><b>${p==null?c=="blue"?"Sips":"Rest":p+"%"}</b></div>`;
 function pDrink(){const d=view,t=DT(d),p=waterP(d,t),c=dr.cup||cups()[0],s=efS(d)||nextM(d),se=s&&val(s.id),sat=!t.w,w=wo(d);
  return PG(isT(d)?"Drink":"Drink, "+dName(DAYS[d]),`${t.hr>32?line(`${t.hr} oz in the last hour. Stop for now.`):t.wn<t.w&&isT(d)&&t.oz<t.w?line(nowM()>=wEnd(d)?"You're done with water for today, so you can sleep.":`There's time for about ${Math.max(8,t.wn-t.oz)} oz more at a safe pace.`):""}<div class="two">${glass(sat?0:p,`<div class="gt"><b>${t.oz}${sat?"":` of ${t.w}`} oz</b></div>`)}<div class="bars">${barV("Food","fork",foodP(d),"mint")}${barV("Water","drop",sat?null:p,"blue")}${barV("Train","walk",mvPc(d,w),"vio")}</div></div>
- <div class="cups">${cups().map(n=>B("w",n,"+ "+n,"pl",`Add ${n} oz`)).join("")}${B("wmin","",I("minus"),"rd","Take off the last one",water(d).length?"":"disabled")}</div>
+ <div class="cups">${cups().map(n=>B("w",n,n,"pl",`Add ${n} oz`)).join("")}${B("wmin","",I("minus"),"rd","Take off the last one",water(d).length?"":"disabled")}</div>
  <div class="rowb o3">${B("go","wown",val("xl")?"Other":"Other amount","pl")}${B("go","wlist",`Edit list`,"pl")}${B("go","cups","Cup sizes","pl")}</div>`,
  s&&isT(d)?B("eat",s.id,`<span class="tick ${se?"on":"o"}">${se?I("ok"):""}</span><span class="nx2">${esc(fitN((se?s.it?"Eaten: ":"Done: ":"Next: ")+mN(s),Math.min(window.innerWidth||390,480)-(val("xl")?200:180),val("xl")?20:17,2,0))}</span><em>${tm(s.at)}</em>`,"go blue",`${s.it?"Ate":"Did"} ${mN(s)}`,`aria-pressed="${!!se}"`):"",{main:1,right:camBtn()})}
 const pOwn=()=>{const n=dr.n??16,tv=dr.t||hhmm(Math.min(nowM(),1439));return PG("Add water",`<div class="bigs"><p>How much?</p><div>${stepr("own",-1,"minus","Less",n<=1)}<label><input id="wn" inputmode="numeric" data-ch="own" value="${n}" aria-label="Ounces"><span>oz</span></label>${stepr("own",1,"plus","More",n>=64)}</div><p class="mut">About ${Math.round(n*29.57)} ml</p></div><label class="fl">When <input type="time" data-ch="ownt" value="${tv}"></label>`,B("ownsave","","Add water","go blue"),{cls:"nonav"})};
 function pWlist(){const d=view,sh=shakeOz(d),l=water(d).sort((p,q)=>q.split(":")[2]-p.split(":")[2]),[z,pg]=cut(l,Math.floor((HH()-150)/58));
  return PG(isT(d)?"Water today":"Water, "+dName(DAYS[d]),`${sh?`<div class="rw"><div class="tt"><b>${sh} oz</b><small>In shakes and meals you checked off</small></div></div>`:""}${z.map(k=>{const t=new Date(+k.split(":")[2]);return `<div class="rw swr"><div class="tt"><b>${S[k].v} oz</b><small>${+k.split(":")[2]>1e9?clock(t.getHours()*60+t.getMinutes()):""}</small></div>${stepr("wchg",k+"|-4","minus","4 oz less")}${stepr("wchg",k+"|4","plus","4 oz more")}<button data-wdel="${k}" class="rd" aria-label="Remove ${S[k].v} oz">${I("x")}</button>${swD("@wdel",k,S[k].v+" oz")}</div>`}).join("")}${l.length||sh?"":`<p class="mt">Nothing yet.</p>`}${pg}`,B("go","wown","Add water","go blue"),{cls:"nonav"})}
-const pCups=()=>PG("Cup sizes",`<p class="mt">These are the three buttons on Today.</p>${cups().map((n,i)=>`<label class="fl">Button ${i+1}<span><input id="cu${i}" inputmode="numeric" data-ch="cup" data-v="${i}" value="${n}"> oz</span></label>`).join("")}`,B("back","","Done","go blue"),{cls:"nonav"});
+const pCups=()=>PG("Cup sizes",`<p class="mt">These are the buttons on Today.</p>${cups().map((n,i)=>`<label class="fl">Button ${i+1}<span><input id="cu${i}" inputmode="numeric" data-ch="cup" data-v="${i}" value="${n}"> oz</span></label>`).join("")}`,B("back","","Done","go blue"),{cls:"nonav"});
 // ---- Food for the day ----
 
 const fdK=s=>Object.keys(s.it||{}),fdT=(s,f)=>sq(f,s.it[f])+", "+am(f,s.it[f]).replace(/ \(.*?\)/,"").replace(/^(.+?) of .*/,"$1");
@@ -1825,7 +1826,7 @@ function pTime(){const s=steps(view).find(x=>x.id==R.id);if(!s)return backP(),nu
 // change a time and keep the limits; every day moves the same meal on the coming days
 function mvM(id,m){const RR=evr&&aqS(id)?rtFor(aqS(id)):[],l=evr?sibs(id):[],d=view;if(RR.length)rtPut(RR,{at:m});l.forEach(x=>{const k=x.id.slice(0,3);moveTo(k,x.id,m,shV(id),1)});const t0=evr?steps(d).map(s=>[s.id,s.at]):[];const w0=Object.fromEntries(steps(d).map(s=>[s.id,s.at]));moveTo(d,id,m,shV(id),1);const mv=steps(d).filter(s=>s.id!=id&&w0[s.id]!=null&&w0[s.id]!=s.at);if(evr){const e=ev(),t={...(e.t||{})};steps(d).forEach(s=>{const o=t0.find(x=>x[0]==s.id),p=isMeal(s)&&slotP(d,s.id);if(p&&o&&o[1]!=s.at)t[p.join("|")]=s.at});put("ev",{...e,t})}commit();if(RR.length)toast("Your daily routine has this time from tomorrow.");else if(evr&&!l.length)toast("Weeks you plan next start with this time too.");else if(!RR.length&&mv.length)toast(`Also moved ${mv.map(s=>clock(w0[s.id])+" to "+clock(s.at)).slice(0,2).join(", ")}${mv.length>2?`, and ${mv.length-2} more`:""}`);if(l.length)toast(`Also moved ${l.map(x=>D[x.id.slice(0,3)].t.slice(0,3)).join(", ")}`)}
 // what wasn't logged, one row each
-function pLate(){const d=view,ms=missed(d),[z,pg]=cut(ms.meals,4);if(!ms.meals.length)return backP(),null;return PG("Catch up",`<p class="mt">Tell me what happened and the rest of the day moves to fit.</p>${z.map(s=>`<div class="card cu"><b>${esc(mN(s))}</b><small>Set for ${clock(s.at)}</small><div class="rowb">${B("cu","on|"+s.id,s.it?"On time":"Did it","pl mint")}${s.it?B("atq","cu|"+s.id,"Pick a time","pl"):""}${B("cu","skip|"+s.id,"Skip","pl")}</div></div>`).join("")}${pg}`,B("back","","Done","go blue"),{cls:"nonav"})}
+function pLate(){const d=view,ms=missed(d),[z,pg]=cut(ms.meals,4);if(!ms.meals.length)return backP(),null;return PG("Catch up",`<p class="mt">Tell me what happened.</p>${z.map(s=>`<div class="card cu"><b>${esc(mN(s))}</b><small>Set for ${clock(s.at)}</small><div class="rowb">${B("cu","on|"+s.id,s.it?"On time":"Did it","pl mint")}${s.it?B("atq","cu|"+s.id,"Other time","pl"):""}${B("cu","skip|"+s.id,"Skip","pl")}</div></div>`).join("")}${pg}`,B("back","","Done","go blue"),{cls:"nonav"})}
 // ---- find a food: to add, or to swap for another ----
 // the most of one food a planned meal should hold, and which foods stand in for each other
 const MX={egg:4,white:8,ban:2,hen:9,tuna:5,tila:9,salm:8,shri:8,steak:8,beef:8,turk:9,tofu:12,temp:7,rice:2,spud:6,oat:4,oil:2,bread:4,bagel:2,cor:8,rk:4,flake:4,cake:6,bean:4,lent:4,whey:3,pprot:4,shake:2,prem:2,yog:2,milk:2,smilk:2,cott:4,ched:3,alm:2,pb:4,broc:2,spin:4,appl:2,berr:3,juice:2,oj:2,gat:3,hon:3,jam:4};
@@ -2283,7 +2284,7 @@ const lateW=d=>{const x=val("bx:"+d);return !!x?.ld&&x.nw===val("wl:"+d)},lastW=
 const curS=()=>{const p0=PT;PT=0;const [w,c,z,i]=curC();PT=p0;if(!z)return 0;const G=grpOf(view,w,{c,i,z}),Q=G.map(g=>rowsN(view,w,g.z));if(G.length>1)return curG(G,Q).r??Q[0].N-1;const [t,j]=curR(Q[0]);return t=="s"?j:Q[0].N-1};
 const sr1=(u,v,i,t,s="",x="")=>B(u,v,`${I(i)}<span class="tt"><b>${t}</b>${s?`<small>${s}</small>`:""}</span>`,"sr","",x);
 const SHT={
-hold:v=>{const [id,f]=v.split("|"),s=aqS(id);if(!s)return"";const n=f?sn(f):mN(s),t=isT(view),pa=DAYS[view]<today(),w=clock(s.at);return `<h2>${esc(n)}</h2>${t?sr1("atr",v+"|1","flip","Already ate it again","Same amount. You pick the time")+sr1("rept",v+"|0","clock","Repeat it for later","It counts when you check it"):sr1("rept",v+"|"+(pa?1:0),"flip","Repeat it",`Same amount, ${w}`)}${sr1("meal",id,"next","Open it")}${val(id)?"":sr1("time",id,"cal","Move it","It's at "+clock(s.at))}${B("close","","Close","go blue")}`},
+hold:v=>{const [id,f]=v.split("|"),s=aqS(id);if(!s)return"";const n=f?sn(f):mN(s),t=isT(view),pa=DAYS[view]<today(),w=clock(s.at);return `<h2>${esc(n)}</h2>${t?sr1("atr",v+"|1","flip","Already ate it again","Same amount")+sr1("rept",v+"|0","clock","Repeat it for later","It counts when you check it"):sr1("rept",v+"|"+(pa?1:0),"flip","Repeat it",`Same amount, ${w}`)}${sr1("meal",id,"next","Open it")}${val(id)?"":sr1("time",id,"cal","Move it","It's at "+clock(s.at))}${B("close","","Close","go blue")}`},
 skd:()=>`<h2>Skipped</h2>${skipd(view).map(k=>sr1("unskip",k.id,"undo",esc(k.n),"Put it back")).join("")}`,
  dup:()=>{if(!DUP)return"";const {it,l,o}=DUP,k=l[0],x=Object.keys(it).find(x=>same(k,x));return `<h2>${esc(sn(k))} is already in this meal</h2><p class="mt">It has ${esc(am(k,o[k]))} now.</p>${sr1("dup","r","flip",`Replace it with ${esc(am(x,it[x]))}`)}${sr1("dup","a","plus",k==x?`Add it, ${esc(am(k,o[k]+it[x]))} in all`:"Keep both")}${sr1("close","","x","Don't add it")}`},
 add:()=>`<h2>Add</h2><div class="six">${cam("plate",I("cam")+"<span>Photo of my plate</span>","sq mint","Photo of my plate")}${cam("code",I("bar")+"<span>Scan barcode</span>","sq blue","Scan barcode")}${cam("label",I("doc")+"<span>Photo of label</span>","sq vio","Photo of label")}${B("go","wown",I("drop")+"<span>Water</span>","sq blue")}${B("find","new",I("find")+"<span>Find a food</span>","sq mint")}${X.add?.()||""}${HB(PLAN?.a)?"":B("go","weight",I("scale")+"<span>Body weight</span>","sq vio")+B("pgadd","",I("bod")+"<span>Progress photo or tape</span>","sqw")}</div>`,
@@ -4229,22 +4230,28 @@ Object.assign(ASK,{
 {const f0=U.fin,w0=U.walk,s0=U.start,k0=U.swap;U.fin=(v,b)=>{f0(v,b);bdGo()};U.walk=(v,b)=>{const on=wo(v).walk?.done,t=DAYS[v],p=mpO("walk"),L=mlOn(t);if(on){if(L.some(x=>x.au&&x.tk==v))put("ml:"+t,L.filter(x=>!(x.au&&x.tk==v)))}else if(p&&!pgF(p)&&p.st<=t&&t<=today()&&!L.some(x=>x.pg==p.made))put("ml:"+t,[...L,{id:Date.now().toString(36),a:"walk",nm:acO("walk").n,s:(wo(v).walk?.min||val("wm:"+v)||WALK)*60,pl:acP("walk").id,pg:p.made,tk:v,au:1}]);w0(v,b);if(!on)bdGo()};U.start=(v,b)=>{const d=view,w=wo(d,R.sid);if(!setsN(d,w)[1]&&misP(d,w).length){if(R.p!="work"){ST.push(R);R={p:"work",sid:R.sid}}U.swaps("1");return}s0(v,b)}}
 return{mvJ,mvK,mvS,mvB,mvD,mvPc,strP,wkL,segP,swLn,machR,PGP}})();
 // ==== "Already ate it" asks what time ====
-// SH: u is the button that saves it (fadd, addit, padd, rept, eat), v what that button is given, at the time picked so far
-const atS=()=>/rept|eat/.test(SH.u)?null:/cu|late/.test(SH.u)?aqS(SH.v):repS(),
+// SH: u is the button that saves it (fadd, addit, padd, rept, eat, cu, late), v what that button is given, at the time picked so far
+const atS=()=>/rept|eat|cu|late/.test(SH.u)?null:repS(),
  // where the clock starts: now, or the meal's own time when that meal was already checked, or on a day gone by
- atD=()=>{const s=atS();return s&&!/cu|late/.test(SH.u)&&(val(s.id)||!isT(view))?s.at:isT(view)?Math.floor(nowM()):720},
+ atD=()=>{const s=atS();return s&&(val(s.id)||!isT(view))?s.at:isT(view)?Math.floor(nowM()):720},
  // the app's day runs to 3 in the morning, so 12:30 AM is still last night
- atM=()=>{const v=SH.at||hhmm(atD()),m=mins(v);return m<180?m+1440:m},atLate=()=>isT(view)&&atM()>Math.floor(nowM())+1,ydD=()=>dayList().find(d=>DAYS[d]==addD(today(),-1)),
- atGrab=()=>{const e=$("att");if(e?.value)SH.at=e.value};
-SHT.atq=()=>{const n=Math.floor(nowM()),s=atS(),T=isT(view),m=atM(),late=atLate(),c=t=>T&&t>=180&&t<=n,l=[...(s&&(!T||c(s.at))?[[s.at,clock(s.at)]]:[]),...(T?[[n,"Now"],[n-30,"30 min ago"],[n-60,"1 hour ago"],[n-120,"2 hours ago"]].filter(x=>c(x[0])):[])].slice(0,4),t=clock(m);
- return `<h2>What time did you eat it?</h2><input type="time" class="tb atb" id="att" data-ch="att" value="${hhmm(m)}" aria-label="Time you ate it">${l.length>1?`<div class="atg">${l.map(([x,h])=>B("att",hhmm(x),h,"pl","",`aria-pressed="${hhmm(x)==hhmm(m)}"`)).join("")}</div>`:""}${late?`<p class="mt ct">${t} hasn't come yet today.</p>${ydD()&&!s&&!/rept|eat|cu|late/.test(SH.u)?B("atg","y","I ate it yesterday","go mint"):""}${/rept|eat|cu|late/.test(SH.u)?"":B("atg","l","Save it for "+t,"go line")}`:B("atg","1","Save","go mint")}`};
+ atM=()=>{const v=SH.at||hhmm(atD()),m=mins(v);return m<180?m+1440:m},
+ // a time that hasn't come yet is saved for then, not logged as eaten
+ atLate=()=>isT(view)&&atM()>Math.floor(nowM())+1,
+ atGrab=()=>{const e=$("att"),l=atLate();if(e?.value)SH.at=e.value;return l!=atLate()};
+SHT.atq=()=>`<h2>What time did you eat?</h2><div class="atr"><input type="time" class="tb" id="att" data-ch="att" value="${hhmm(atM())}" aria-label="Time you ate">${isT(view)?B("att","","Now","pl","",`aria-pressed="${atM()==Math.floor(nowM())}"`):""}</div>${B("atg","",atLate()?"Save it for "+clock(atM()):"Save","go mint")}`;
 Object.assign(C,{att:t=>{if(!t.value||!SH)return;SH.at=t.value;draw()}});
-Object.assign(U,{atq:a=>{if(a=="fadd")return U.fadd("t");const [u,v]=a.split("|");SH={k:"atq",u,...(v?{v}:{})};draw()},atr:v=>{SH={k:"atq",u:"rept",v};draw()},att:v=>{SH.at=v;draw()},
- atg:w=>{atGrab();if(w=="1"&&atLate()){draw();return}const {u,v}=SH,m=atM();if(w=="y"){view=ydD();dr.pl="new"}AT={m};SH=null;try{if(u=="eat"){const a={...val("add:"+v),at:m};delete a.lt;put("add:"+v,a);doneMeal(v)}else if(u=="cu"||u=="late"){lateId="";put(v,true);put("t:"+v,keepT(view,m));last="time you ate";commit();toast(`${mN(aqS(v))}, eaten at ${clock(m)}`)}else U[u](u=="rept"?v:w=="l"?"0":"1")}finally{AT=null}}});
-Object.assign(ASK,{atg:w=>{atGrab();const {u,v}=SH;return w=="1"&&atLate()||/rept|eat|cu|late/.test(u)?null:ASK[u]?.(v??"1")}});
+Object.assign(U,{atq:a=>{if(a=="fadd")return U.fadd("t");const [u,v]=a.split("|");SH={k:"atq",u,...(v?{v}:{})};draw()},atr:v=>{SH={k:"atq",u:"rept",v};draw()},att:()=>{SH.at=hhmm(Math.floor(nowM()));draw()},
+ // the button says which of the two it will do, so if the time changed under it, it shows the new words first
+ atg:()=>{if(atGrab()){draw();return}const {u,v}=SH,m=atM(),l=atLate(),add=()=>{const a={...val("add:"+v),at:m};delete a.lt;put("add:"+v,a)};AT={m};SH=null;
+  try{if(u=="eat"){add();if(l){last="time";commit()}else doneMeal(v)}
+   else if(u=="cu"||u=="late"){lateId="";put(v,!l);put("t:"+v,keepT(view,m));last="time you ate";commit();toast(`${mN(aqS(v))}, ${l?"set for":"eaten at"} ${clock(m)}`)}
+   else U[u](u=="rept"?v.slice(0,-1)+(l?0:1):l?"0":"1")}finally{AT=null}}});
+Object.assign(ASK,{atg:()=>{atGrab();const {u}=SH;return /rept|eat|cu|late/.test(u)?null:ASK[u]?.(atLate()?"0":"1")}});
 // checking something saved for later asks the same
 {const e0=U.eat;U.eat=(v,b)=>{if(!val(v)&&ltr(v)&&isT(view)){SH={k:"atq",u:"eat",v};draw();return}return e0(v,b)}}
-{const f=document.createElement("style");f.textContent=`.atb{width:100%;max-width:none;text-align:center;font-size:26px;font-weight:700;min-height:60px;margin:2px 0 4px}.atg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.atg .pl{min-height:44px}`;document.head.append(f)}
+{const f=document.createElement("style");f.textContent=`.atr{display:flex;gap:8px;margin:2px 0 8px}.atr .tb{flex:1;width:auto;max-width:none;min-height:60px;margin:0;font-size:26px;font-weight:700}.atr .pl{min-height:60px;min-width:96px;border-radius:30px}
+.cups{gap:5px}.cups .pl{min-width:0;min-height:36px;padding:2px 1px;font-size:15px;white-space:nowrap;position:relative}.cups .pl::after{content:"";position:absolute;inset:-6px -4px}body.xl .cups .pl{font-size:16px}`;document.head.append(f)}
 // the website's own part, in a block of its own so its names can't clash
 {// ==== the website's setup: training days by day or by number, places, foods you like, and one screen that shows every answer ====
 const DAY7=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],DAY3=DAY7.map(d=>d.slice(0,3)),cap1=t=>capW(String(t)),andA=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" And "+l[l.length-1];
