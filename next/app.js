@@ -1,4 +1,4 @@
-const VERS="0969716ffe";
+const VERS="8ba94c1b9b";
 // ==== the website's own sign-in and saving (used only by "node build.js site"; the Claude page uses src/start.js) ====
 // This phone's copy always comes first and works with no signal. The whole plan also goes to one row of the "plans" table, which only this login can read or write.
 // Photos and other pictures stay on this phone: they are never sent.
@@ -4251,7 +4251,7 @@ Object.assign(ASK,{atg:()=>{atGrab();const {u}=SH;return /rept|eat|cu|late/.test
 // checking something saved for later asks the same
 {const e0=U.eat;U.eat=(v,b)=>{if(!val(v)&&ltr(v)&&isT(view)){SH={k:"atq",u:"eat",v};draw();return}return e0(v,b)}}
 {const f=document.createElement("style");f.textContent=`.atr{display:flex;gap:8px;margin:2px 0 8px}.atr .tb{flex:1;width:auto;max-width:none;min-height:60px;margin:0;font-size:26px;font-weight:700}.atr .pl{min-height:60px;min-width:96px;border-radius:30px}
-.cups{gap:5px}.cups .pl{min-width:0;min-height:36px;padding:2px 1px;font-size:15px;white-space:nowrap;position:relative}.cups .pl::after{content:"";position:absolute;inset:-6px -4px}body.xl .cups .pl{font-size:16px}`;document.head.append(f)}
+.cups{gap:5px}.cups .pl{min-width:0;min-height:36px;padding:2px 1px;font-size:15px!important;white-space:nowrap;position:relative}.cups .pl::after{content:"";position:absolute;inset:-6px -4px}body.xl .cups .pl{font-size:16px!important}`;document.head.append(f)}
 // the website's own part, in a block of its own so its names can't clash
 {// ==== the website's setup: training days by day or by number, places, foods you like, and one screen that shows every answer ====
 const DAY7=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],DAY3=DAY7.map(d=>d.slice(0,3)),cap1=t=>capW(String(t)),andA=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" And "+l[l.length-1];
