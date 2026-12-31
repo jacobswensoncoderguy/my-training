@@ -1,4 +1,4 @@
-const VERS="9cb0b2daa2";
+const VERS="5982bc727b";
 // ==== the website's own sign-in and saving (used only by "node build.js site"; the Claude page uses src/start.js) ====
 // This phone's copy always comes first and works with no signal. The whole plan also goes to one row of the "plans" table, which only this login can read or write.
 // Photos and other pictures stay on this phone: they are never sent.
@@ -2186,7 +2186,7 @@ function pSup(d,w,G){const E=!!R.ed,[A]=G,z=A.z,n=z[0],M=G.map((g,p)=>{const a=a
  NR=Math.max(...M.map(m=>m.m.at?0:m.q.N)),bx=[...M.map((m,p)=>Array.from({length:m.q.U},(_,j)=>[p,"u",j])),...Array.from({length:NR},(_,r)=>M.map((m,p)=>[p,"s",rix(m,r,m.q.N),r]).filter(x=>x[2]>=0)),...M.map((m,p)=>Array.from({length:m.q.X},(_,j)=>[p,"x",j]))].filter(x=>x.length),
  H1=x=>x.reduce((s,y)=>s+(y[1]=="s"?60:52),0)+(x.length>1?4:0),box=(x,f)=>`<div class="rb2 ${x.length>1?"jn":""}" style="height:${H1(x)}px">${x.map(y=>f(...y)).join("")}</div>`,hs=bx.reduce((s,x)=>s+H1(x)+6,0),
  tell=E?"":cr.t=="s"&&cr.p>0?`Now: ${M[cr.p].nm.toLowerCase()}, no rest`:cr.t=="s"&&M[1]&&rix(M[1],cr.r,Q[1].N)>=0?`${M[0].nm}, then straight to ${M[1].nm.toLowerCase()}`:cr.t=="x"?"Drop set: no rest, as many reps as you can.":"",nt=[tell,val("ln:"+norm(n))].filter(Boolean),
- free=HH()-(R.ed?0:46)-(E?276:226)-34-nt.length*28-hs-(E?0:58),ph=Math.max(E?150:104,Math.min(260,free)),dts=[...new Set(M.map(m=>m.a?.date))],two=[0,cr.p>1?cr.p:1],any=M.some(m=>m.a),
+ free=HH()-(R.ed?0:46)-(E?276:226)-34-nt.length*28-hs-(E?0:58),ph=Math.max(104,Math.min(260,free-(E?48:0))),dts=[...new Set(M.map(m=>m.a?.date))],two=[0,cr.p>1?cr.p:1],any=M.some(m=>m.a),
  on1=p=>cr.p<0||!cr.t||cr.p==p,
  bigB=k=>cr.t&&!finD(d)?setBt(cr.t,cr.j," "+(cr.t=="s"?cr.r+1:"")+"ABCD"[cr.p],cr.p,k):doneB(nx,rg,k?"":"go vio"),
  LQ=E?leads(d,w).map(x=>norm(x.z[0])):[],LQ0=LQ.indexOf(norm(A.z[0])),LQ1=LQ.length-1,foot=E?`<div class="rowb">${B("swl",A.c.id+"|"+A.i,"Replace","pl vio")}${B("addn",norm(A.z[0]),"Add After","pl vio")}${B("rml",A.c.id+"|"+A.i,"Take Out","pl")}</div><div class="rowb">${B("mvq",A.c.id+"|"+A.i+"|-1","Earlier","pl","Move earlier",LQ0>0?"":"disabled")}${B("mvq",A.c.id+"|"+A.i+"|1","Later","pl","Move later",LQ0<LQ1?"":"disabled")}</div>${B("back","","Done","go vio")}`:rg?`<div class="rb">${B("rest","",`Rest <span data-rt="1"></span>`)}${bigB(1)}</div>`:bigB(0),
