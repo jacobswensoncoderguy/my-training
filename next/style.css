@@ -271,3 +271,4 @@ body.rstop{padding-top:calc(env(safe-area-inset-top) + 54px)}#rest{top:calc(env(
 
 .scl .lsc{padding-bottom:12px}.scl .lsc>*+*{margin-top:8px}.scl .lsc .ls{flex:none;overflow:visible}.scl .lsc .mc{max-height:none}
 [data-hd]{touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.l2 .lp{min-height:112px}@media(max-height:620px){.l2 .lp{min-height:84px}}
