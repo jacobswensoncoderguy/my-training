@@ -1,6 +1,6 @@
 // keeps the app on the phone, so it opens with no signal. The page itself is asked for fresh first, so updates arrive.
 // Pictures stay in a box of their own from one version to the next. A picture that changes gets a new name.
-const C="x-f07c295d13",P="pics-2",F=["./","app.js","style.css","app.webmanifest","icon-180.png","icon-192.png","favicon-32.png"],pic=p=>/\.(webp|png)$/.test(p)&&!/icon-|icon\.png/.test(p);
+const C="x-b42e10baad",P="pics-2",F=["./","app.js","style.css","app.webmanifest","icon-180.png","icon-192.png","favicon-32.png"],pic=p=>/\.(webp|png)$/.test(p)&&!/icon-|icon\.png/.test(p);
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(async f=>{const r=await fetch(f,{cache:"no-cache"});if(!r.ok)throw Error(f);await c.put(f,r)}))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k!=C&&k!=P).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!="GET"||u.origin!=location.origin||u.pathname.endsWith("/version.json"))return;
