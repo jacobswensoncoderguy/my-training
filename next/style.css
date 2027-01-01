@@ -263,3 +263,5 @@ body.rstop{padding-top:calc(env(safe-area-inset-top) + 54px)}#rest{top:calc(env(
 .xl .eat .tx p{font-size:18px}.bdh small{white-space:normal;text-align:right}
 @media(max-height:600px){.xl .bn{padding:4px 14px}.xl .bn h2{font-size:1.2em}.xl .bn .tx p{margin:1px 0 3px;display:-webkit-box;white-space:normal}.xl .bn .tx .pl{min-height:40px;padding-top:2px;padding-bottom:2px}.xl .bn .tx .ck.big{width:42px;height:42px;min-height:42px}}
 @media(max-width:350px){.xl .bv span{font-size:15px}}
+.c3 .act h2{left:8px;right:5px}.xl .mvs .tx p{-webkit-line-clamp:3}
+@media(max-width:350px){.xl .bn .tx p{font-size:16.5px}}
