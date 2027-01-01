@@ -209,7 +209,7 @@ label.ic{cursor:pointer}label.pl{position:relative;cursor:pointer}label input[ty
 #seen{position:fixed;inset:0;visibility:hidden;pointer-events:none}#nav{box-shadow:0 var(--sb) 0 var(--nav)}html.cut body{--sb:0px}html.cut:has(#nav:not(:empty)){background:var(--nav)}
 .rowb.ch{height:auto}.rowb.ch>*{flex:0 0 auto;white-space:nowrap}.rowb.ch>.rt{flex:1 1 auto;padding:2px 6px}.pl.rt.on{border-color:var(--mint);color:var(--ml)}
 claude-share{display:block;flex:none;width:44px;height:44px}claude-share[hidden]{display:none}
-.tls{overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:22px}.tls::-webkit-scrollbar{display:none}.tl{position:relative}.tl .skp{margin-top:6px}
+.tls{overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:22px}.tls::-webkit-scrollbar{display:none}.tl{position:relative}.tl:has(+.skp){flex:0 1 auto!important}
 .tr .th{height:calc(var(--h) - 14px)}.tr .tt b{font-size:15px;line-height:18px;-webkit-line-clamp:unset;display:block;overflow-wrap:normal}.tr .tt small{display:block;font-size:13.5px;line-height:17px;margin-top:2px;white-space:nowrap}.tr .dc{padding:2px 6px 8px 88px}.cf{height:30px}.tr .cf{min-width:0}
 .xl .tr .tt b{font-size:18px;line-height:21px}.xl .tr .tt small{font-size:16px;line-height:19px}
 [data-hold] img,[data-hold]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
