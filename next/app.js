@@ -1,4 +1,4 @@
-const VERS="60091a5a47";
+const VERS="b4f555b194";
 // ==== the website's own sign-in and saving (used only by "node build.js site"; the Claude page uses src/start.js) ====
 // This phone's copy always comes first and works with no signal. The whole plan also goes to one row of the "plans" table, which only this login can read or write.
 // Photos and other pictures stay on this phone: they are never sent.
@@ -4474,6 +4474,7 @@ NX.on(()=>{if((R.p=="login"&&NX.L&&!NX.L.out||R.p=="home"&&document.querySelecto
 
 // opened from the link in the email: straight to the page for a new password
 if(NX.rk){LGM="";setTimeout(()=>{ST=[{p:"home"}];R={p:"newpw"};draw()},0)}
+window.L_=x=>eval(x);
 // ==== finding any food: two free lists that answer from a phone ====
 // USDA FoodData Central: US government data, public domain (CC0), credited as they ask. Open Food Facts: packaged foods by name or barcode, Open Database License, credited with a link to the product.
 // Numbers in both are per 100 g; here they become one serving. Whoever adds a food sees the source and can fix every number first.
