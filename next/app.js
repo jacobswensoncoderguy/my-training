@@ -1,4 +1,4 @@
-const VERS="06ac56260f";
+const VERS="81980d3cf8";
 // ==== the website's own sign-in and saving (used only by "node build.js site"; the Claude page uses src/start.js) ====
 // This phone's copy always comes first and works with no signal. The whole plan also goes to one row of the "plans" table, which only this login can read or write.
 // Photos and other pictures stay on this phone: they are never sent.
@@ -4239,7 +4239,7 @@ Object.assign(ASK,{
 return{mvJ,mvK,mvS,mvB,mvD,mvPc,strP,wkL,segP,swLn,machR,PGP}})();
 // ==== today's workout is the person's own choice: follow the plan, have one built around muscles, or build it lift by lift ====
 // A workout made here belongs to that day (wg: with sid "own") and is never changed by the app. While a day has one (od:DATE), the plan waits: its workout stays next in line.
-const BMU=["chest","back","shoulders","arms","legs","abs"],BSL={chest:["chest M 4 6 10","chest M 3 8 12","chest x 3 10 15","chest x 3 12 15","chest M 3 10 12","chest x 3 12 20"],back:["back M 4 6 10","back M 4 8 12","back x 3 10 15","back x 3 12 15","back M 3 10 12","back x 3 12 15"],shoulders:["front M 4 6 10","side x 4 12 20","rear x 3 12 20","front M 3 8 12","side x 3 12 15","rear x 3 12 15"],arms:["bi x 3 8 12","tri x 3 8 12","bi x 3 10 15","tri x 3 10 15","bi x 3 12 15","tri x 3 12 15"],legs:["quad M 4 6 10","ham M 3 8 10","quad x 3 12 15","ham x 3 10 15","calf x 3 10 15","glute M 3 8 12"],abs:["abs x 3 10 15","abs x 3 12 20","abs x 3 10 15","abs x 3 12 20","abs x 3 12 20","abs x 3 10 15"]},
+const BMU=["chest","back","shoulders","arms","legs","abs"],BSL={chest:["chest M 4 6 10","chest M 3 8 12","chest x 3 10 15","chest x 3 12 15","chest M 3 10 12","chest x 3 12 20"],back:["back M 4 6 10","back M 4 8 12","back x 3 10 15","back x 3 12 15","back M 3 10 12","back x 3 12 15"],shoulders:["front M 4 6 10","side x 4 12 20","rear x 3 12 20","front M 3 8 12","side x 3 12 15","rear x 3 12 15"],arms:["bi x 3 8 12","tri x 3 8 12","bi x 3 10 15","tri x 3 10 15","bi x 3 12 15","tri x 3 12 15"],legs:["quad M 4 6 10","ham M 3 8 10","quad x 3 12 15","ham x 3 10 15","calf x 3 10 15","glute M 3 8 12"],abs:["abs x 3 10 15","abs x 3 12 20","abs x 3 10 15","abs x 3 12 20"]},
  ownG=d=>onDay(d).filter(g=>val("wg:"+g)?.sid=="own"),ownOk=d=>!!val("od:"+DAYS[d])&&ownG(d).some(g=>lifts(g).length),ownNow=()=>{const l=ownG(view),n=val("od:"+DAYS[view])?l.reduce((n,g)=>n+lifts(g).length,0):0,g=l.find(g=>lifts(g).length);return n?{g,n,t:ownT(l),l:l.flatMap(g=>lifts(g))}:null},ownLg=()=>ownG(view).some(g=>lifts(g).some(z=>hasL2(view,z[0]))),
  bdP=()=>{const p=dayP(view,wo(view)),g=GYM();return{days:1,weeks:1,time:BW.t,level:g.level||"some",goal:g.goal||"size",style:"lift",kit:kitP(p.g),pg:p.g.length==GR.length?null:p.g,po:p.o,place:"x",hurt:val("hu")||[],focus:[],like:[],bal:1,wk:3}};
 // a day's own workout as one: its name, its lifts in the order they were done in, and its supersets
@@ -4253,7 +4253,7 @@ const bdL=(s=BW.s)=>{const a=bdP(),f={new:.7,some:.9,old:1}[a.level]||1,sl=(m,i)
  // every muscle you picked gets its lift, two sets at least; then full sets, then more lifts in turn, then a set more
  for(const m of BW.m)for(let i=0;i<need(m);i++)L.push(sl(m,i));for(let n=3;n<5;n++)L.forEach(y=>up(y,Math.min(n,y.w)));
  for(let i=1,go=1;go&&i<6;i++){go=0;for(const m of BW.m){const y=i>=need(m)&&sl(m,i);if(i<need(m))go=1;if(!y||L.length>8)continue;L.push(y);if(sum()+cost(y)/2>a.time+2){L.pop();continue}go=1;up(y,y.w)}}
- L.forEach(y=>up(y,y.w+1));L.forEach(y=>up(y,y.w+2));L.sort((x,y)=>(x.t!="M")-(y.t!="M"));const not=onDay(view).flatMap(g=>lifts(g)).concat(allL(wo(view)).map(x=>x.z)).filter(z=>hasL2(view,z[0])).map(z=>z[0]);
+ L.forEach(y=>up(y,y.w+1));L.sort((x,y)=>(x.t!="M")-(y.t!="M"));const not=onDay(view).flatMap(g=>lifts(g)).concat(allL(wo(view)).map(x=>x.z)).filter(z=>hasL2(view,z[0])).map(z=>z[0]);
  const go=(lv,slots,no)=>session({a:{...a,level:lv,time:99},lib:2,slots,seed:s,not:no,mix:s>0},0,0).l,l=go(a.level,L,not);
  for(const m of BW.m)if(!l.some(z=>mOf(z[0]).toLowerCase()==m))all:for(const lv of["some","old"])for(let i=0;sl(m,i);i++){const x=go(lv,[sl(m,i)],[...not,...l.map(z=>z[0])])[0];if(x&&mOf(x[0]).toLowerCase()==m){l.push(x);break all}}
  return l},
