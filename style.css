@@ -444,3 +444,5 @@ html.kb body{padding-bottom:0}
 
 
 .gwk .gty.gxr{display:flex;align-items:center;justify-content:center;gap:2px;width:100%;min-height:22px;border:0;position:relative;font-size:12px}.gwk .gxr::after{content:"";position:absolute;inset:-11px -4px}.gwk .gxr .i{width:10px;height:10px;stroke-width:2.6}.gwk .gch button{padding:0 11px;white-space:nowrap}@media(max-width:401px){.gwk .gch .i{display:none}.gwk .gch{gap:7px}}@media(max-width:340px){.gwk .gch button{padding:0 9px}.gwk .gsr input::placeholder{font-size:12px}}
+
+.gwk .gbf{padding:16px 14px 4px}
