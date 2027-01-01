@@ -1,6 +1,0 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>xTrain</title></head>
-<body><label>File <input id="f" type="file"></label><button id="b">Send</button><pre id="o"></pre>
-<script>
-// a page for the move only: sends a file's parts to the waiting room, which takes them only with the one-time key that is in the same file. Holds nobody's details. Taken down afterwards
-b.onclick=async()=>{let n=0;const {k,l}=JSON.parse(await f.files[0].text());for(const [m_id,m_data] of l){const r=await fetch("https://buevzytfayuszmxedstv.supabase.co/rest/v1/rpc/parcel",{method:"POST",headers:{apikey:"sb_publishable_lxka2O-O_-vlf7K9BLmtLw_ib9tOiq_",Authorization:"Bearer sb_publishable_lxka2O-O_-vlf7K9BLmtLw_ib9tOiq_","Content-Type":"application/json"},body:JSON.stringify({m_key:k,m_id,m_data})});const t=await r.text();o.textContent+=m_id+" "+r.status+" "+t+"\n";if(r.ok)n++}o.textContent+="Arrived "+n+" of "+l.length}
-</script></body></html>
